@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>PHP Calculator (Demo UI)</title>
+    <title>PHP Calculator (GET & POST)</title>
     <style>
         body {
             font-family: Arial, sans-serif;
-            background-color: #fff0f5;
+            background-color: #fff0f5; /* light pink */
             text-align: center;
             margin-top: 60px;
         }
@@ -31,20 +31,70 @@
         button:hover {
             background-color: #ff3385;
         }
+        h3 {
+            margin-top: 25px;
+            color: #333;
+        }
     </style>
 </head>
 <body>
-    <h2>Static Calculator UI (Hosted on GitHub)</h2>
-    <p>This page is only HTML — PHP runs locally on XAMPP.</p>
-    <form>
-        <input type="number" placeholder="First Number">
-        <input type="number" placeholder="Second Number"><br>
-        <select>
-            <option>Addition (+)</option>
-            <option>Subtraction (-)</option>
-            <option>Multiplication (×)</option>
+
+    <h2>PHP Calculator using GET & POST</h2>
+
+    <form method="POST" action="">
+        <input type="number" name="num1" placeholder="Enter first number" required>
+        <input type="number" name="num2" placeholder="Enter second number" required><br>
+
+        <label for="operation">Select operation:</label>
+        <select name="operation" required>
+            <option value="add">Addition (+)</option>
+            <option value="sub">Subtraction (-)</option>
+            <option value="mul">Multiplication (×)</option>
         </select><br>
-        <button>Submit</button>
+
+        <button type="submit" name="method" value="POST">Use POST</button>
     </form>
+
+    <form method="GET" action="">
+        <input type="number" name="num1" placeholder="Enter first number" required>
+        <input type="number" name="num2" placeholder="Enter second number" required><br>
+
+        <label for="operation">Select operation:</label>
+        <select name="operation" required>
+            <option value="add">Addition (+)</option>
+            <option value="sub">Subtraction (-)</option>
+            <option value="mul">Multiplication (×)</option>
+        </select><br>
+
+        <button type="submit" name="method" value="GET">Use GET</button>
+    </form>
+
+    <?php
+    function calculate($a, $b, $op) {
+        switch ($op) {
+            case 'add': return $a + $b;
+            case 'sub': return $a - $b;
+            case 'mul': return $a * $b;
+            default: return "Invalid operation";
+        }
+    }
+
+    if ($_SERVER["REQUEST_METHOD"] == "POST") {
+        $a = $_POST["num1"];
+        $b = $_POST["num2"];
+        $op = $_POST["operation"];
+        $result = calculate($a, $b, $op);
+        echo "<h3>POST Result: $result</h3>";
+    }
+
+    if ($_SERVER["REQUEST_METHOD"] == "GET" && isset($_GET["num1"])) {
+        $a = $_GET["num1"];
+        $b = $_GET["num2"];
+        $op = $_GET["operation"];
+        $result = calculate($a, $b, $op);
+        echo "<h3>GET Result: $result</h3>";
+    }
+    ?>
+
 </body>
 </html>
